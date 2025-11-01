@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dependent Clauses — Open-Ended Short Answer (10Q) • TH/EN</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :focus-visible { outline: 3px solid #6366f1; outline-offset: 2px; }
+    .card { box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+    .gradient-bg { background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%); }
+    .ans { display: none; }
+    .show .ans { display: block; }
+    .monospace { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    @media print {
+      .no-print { display: none !important; }
+      .print-block { display: block !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="gradient-bg text-gray-900">
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/80 border-b">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div>
+        <h1 class="text-xl md:text-2xl font-bold tracking-tight" id="title">Dependent Clauses — Open‑Ended Short Answer (10 Questions)</h1>
+        <p class="text-sm text-gray-600" id="subtitle">
+          TH/EN bilingual labels • 1–2 words or a single sentence per answer • Academic layout
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <label class="text-sm" for="langSelect" id="langLabel">Language</label>
+        <select id="langSelect" class="border rounded-lg px-2 py-1" aria-label="Language">
+          <option value="en">English</option>
+          <option value="th">ไทย</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-4 md:p-6">
+    <!-- Candidate info -->
+    <section class="bg-white/90 rounded-2xl card p-4 mb-6">
+      <h2 class="font-semibold mb-3" id="candInfo">Candidate Information</h2>
+      <div class="grid md:grid-cols-3 gap-3">
+        <input id="name" class="border rounded-lg p-2" placeholder="Full Name" />
+        <input id="studentId" class="border rounded-lg p-2" placeholder="Student ID" />
+        <input id="school" class="border rounded-lg p-2" placeholder="School" />
+      </div>
+      <p class="text-sm text-gray-600 mt-3" id="instructions">
+        Answer each question with <span class="font-semibold">one or two words</span> or <span class="font-semibold">one complete sentence</span> (≤ 25 words). Click “Show answer” to reveal the model answer.
+      </p>
+      <div class="mt-3 flex items-center gap-2 no-print">
+        <button id="btnShowAll" class="px-3 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700">Show all answers</button>
+        <button id="btnHideAll" class="px-3 py-2 rounded-xl bg-gray-200 hover:bg-gray-300">Hide all answers</button>
+        <button id="btnPrint" class="px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200">Print</button>
+      </div>
+    </section>
+
+    <!-- Questions -->
+    <section id="qs" class="space-y-5"></section>
+
+    <footer class="text-center text-xs text-gray-500 mt-10 mb-6">
+      Based on the provided Study Guide: Dependent Clauses • Bilingual labels (TH/EN) • Open‑ended short answers
+    </footer>
+  </main>
+
+  <script>
+    const i18n = {
+      en: {
+        title: "Dependent Clauses — Open‑Ended Short Answer (10 Questions)",
+        subtitle: "TH/EN bilingual labels • 1–2 words or a single sentence per answer • Academic layout",
+        language: "Language",
+        candidateInfo: "Candidate Information",
+        name: "Full Name",
+        id: "Student ID",
+        school: "School",
+        instructions: "Answer each question with one or two words or one complete sentence (≤ 25 words). Click “Show answer” to reveal the model answer.",
+        showAll: "Show all answers",
+        hideAll: "Hide all answers",
+        print: "Print",
+        showAnswer: "Show answer",
+        hideAnswer: "Hide answer",
+        placeholderShort: "Type your answer… (≤ 25 words)",
+      },
+      th: {
+        title: "แบบทดสอบประโยคย่อย — คำตอบสั้น (10 ข้อ)",
+        subtitle: "ป้ายกำกับสองภาษา TH/EN • ตอบ 1–2 คำ หรือ 1 ประโยค (≤ 25 คำ) • รูปแบบวิชาการ",
+        language: "ภาษา",
+        candidateInfo: "ข้อมูลผู้เข้าสอบ",
+        name: "ชื่อ–สกุล",
+        id: "รหัสนักเรียน",
+        school: "โรงเรียน",
+        instructions: "ตอบแต่ละข้อด้วย 1–2 คำ หรือ 1 ประโยคสมบูรณ์ (ไม่เกิน 25 คำ) คลิก “แสดงเฉลย” เพื่อดูคำตอบตัวอย่าง",
+        showAll: "แสดงเฉลยทั้งหมด",
+        hideAll: "ซ่อนเฉลยทั้งหมด",
+        print: "พิมพ์",
+        showAnswer: "แสดงเฉลย",
+        hideAnswer: "ซ่อนเฉลย",
+        placeholderShort: "พิมพ์คำตอบ… (≤ 25 คำ)",
+      }
+    };
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        stem: "Define a dependent clause.",
+        model: "A clause that cannot stand alone and must attach to an independent clause to complete its meaning.",
+        type: "sentence"
+      },
+      {
+        id: 2,
+        stem: "State the comma rule for non‑identifying adjective clauses in one phrase.",
+        model: "Use commas (extra, non‑essential information).",
+        type: "phrase"
+      },
+      {
+        id: 3,
+        stem: "Which relative pronoun is preferred for identifying clauses that modify things—and what punctuation accompanies it?",
+        model: "that; no comma",
+        type: "words"
+      },
+      {
+        id: 4,
+        stem: "Name the conjunction that is used only in noun clauses (not adjective or adverb clauses).",
+        model: "what",
+        type: "word"
+      },
+      {
+        id: 5,
+        stem: "Give one relationship an adverb clause can show (e.g., contrast, condition, reason, time).",
+        model: "contrast (or condition / reason / time)",
+        type: "word"
+      },
+      {
+        id: 6,
+        stem: "In one sentence: What is a “that clause” in this lesson’s sense?",
+        model: "A complement clause that completes an idea; it’s not strictly a noun, adjective, or adverb clause.",
+        type: "sentence"
+      },
+      {
+        id: 7,
+        stem: "When may the word “that” be omitted from a noun clause?",
+        model: "When the meaning remains clear (often as the object of a verb).",
+        type: "sentence"
+      },
+      {
+        id: 8,
+        stem: "Define a situational adjective clause in one sentence.",
+        model: "A relative clause that modifies the entire preceding situation/statement, not just a single noun.",
+        type: "sentence"
+      },
+      {
+        id: 9,
+        stem: "Where is the main idea typically located in a complex sentence? (1–3 words)",
+        model: "independent clause",
+        type: "words"
+      },
+      {
+        id: 10,
+        stem: "State the purpose of the preparatory “it” in one sentence.",
+        model: "To avoid awkwardness by postponing a long noun‑clause subject until later in the sentence.",
+        type: "sentence"
+      }
+    ];
+
+    const qsRoot = document.getElementById("qs");
+
+    function renderQuestions() {
+      qsRoot.innerHTML = "";
+      QUESTIONS.forEach(q => {
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-2xl card p-5 border border-gray-100";
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-1 rounded-full text-xs font-medium bg-indigo-100 text-indigo-700">Q${q.id}</span>
+            </div>
+          </div>
+          <h3 class="mt-3 font-semibold leading-relaxed">${q.stem}</h3>
+          <div class="mt-3">
+            <input type="text" class="w-full border rounded-lg p-2 monospace" placeholder="" data-qid="${q.id}" />
+            <p class="text-xs text-gray-500 mt-1">Limit: 1–2 words or a single sentence (≤ 25 words).</p>
+          </div>
+          <div class="mt-4">
+            <button class="toggleAns px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-sm" data-target="ans-${q.id}">${i18n[lang].showAnswer}</button>
+          </div>
+          <div id="ans-${q.id}" class="ans bg-gray-50 border rounded-xl p-3 mt-3 text-sm">
+            <span class="font-medium">Model answer:</span> ${q.model}
+          </div>
+        `;
+        qsRoot.appendChild(card);
+      });
+
+      // Bind toggles
+      document.querySelectorAll(".toggleAns").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.getAttribute("data-target"));
+          const open = target.classList.toggle("show");
+          if (open) {
+            target.classList.add("show");
+            btn.textContent = i18n[lang].hideAnswer;
+          } else {
+            target.classList.remove("show");
+            btn.textContent = i18n[lang].showAnswer;
+          }
+        });
+      });
+
+      // Placeholders based on lang
+      document.querySelectorAll("input[data-qid]").forEach(inp => {
+        inp.placeholder = i18n[lang].placeholderShort;
+      });
+    }
+
+    // Word count guidance (soft limit)
+    function countWords(text) {
+      return (text.trim().match(/\\b\\w+\\b/g) || []).length;
+    }
+    document.addEventListener("input", (e) => {
+      if (e.target.matches("input[data-qid]")) {
+        const val = e.target.value;
+        const limit = 25;
+        const words = countWords(val);
+        e.target.classList.toggle("ring-2", words > limit);
+        e.target.classList.toggle("ring-red-400", words > limit);
+      }
+    });
+
+    // Bilingual UI
+    const langSelect = document.getElementById("langSelect");
+    function applyLang() {
+      const t = i18n[lang];
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("langLabel").textContent = t.language;
+      document.getElementById("candInfo").textContent = t.candidateInfo;
+      document.getElementById("name").placeholder = t.name;
+      document.getElementById("studentId").placeholder = t.id;
+      document.getElementById("school").placeholder = t.school;
+      document.getElementById("instructions").textContent = t.instructions;
+      document.getElementById("btnShowAll").textContent = t.showAll;
+      document.getElementById("btnHideAll").textContent = t.hideAll;
+      document.getElementById("btnPrint").textContent = t.print;
+      // Re-render questions to update placeholders & buttons
+      renderQuestions();
+    }
+    langSelect.addEventListener("change", (e) => {
+      lang = e.target.value;
+      applyLang();
+    });
+
+    // Show/Hide all
+    document.getElementById("btnShowAll").addEventListener("click", () => {
+      document.querySelectorAll(".ans").forEach(el => el.classList.add("show"));
+      document.querySelectorAll(".toggleAns").forEach(btn => btn.textContent = i18n[lang].hideAnswer);
+    });
+    document.getElementById("btnHideAll").addEventListener("click", () => {
+      document.querySelectorAll(".ans").forEach(el => el.classList.remove("show"));
+      document.querySelectorAll(".toggleAns").forEach(btn => btn.textContent = i18n[lang].showAnswer);
+    });
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+    // Init
+    let lang = "en";
+    applyLang();
+  </script>
+</body>
+</html>
